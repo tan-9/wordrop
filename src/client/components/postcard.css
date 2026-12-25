@@ -134,3 +134,36 @@
   color: #50354b;
   font-family: ui-monospace, monospace;
 }
+
+.score-award {
+  animation: score-award-blink 1.1s ease-out both;
+  pointer-events: none;
+}
+
+@keyframes score-award-blink {
+  0% {
+    opacity: 0;
+    transform: translateY(-35%) scale(0.88);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.08);
+  }
+  34% {
+    opacity: 0.25;
+  }
+  52% {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-70%) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .score-award {
+    animation-duration: 0.25s;
+  }
+}

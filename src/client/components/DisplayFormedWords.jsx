@@ -4,25 +4,47 @@ const DisplayFormedWords = () => {
   const { validWords, totalScore } = useGame();
 
   return (
-    <div className="flex w-full flex-col items-center justify-center font-mono text-sm tabular-nums">
-      <div className="flex flex-row items-center gap-2 mb-4 flex-shrink-0">
-        <div>Total Score:</div>
-        <div className="game-grid-frame font-semibold text-lg text-plum bg-white px-3 py-0.5">
-          {totalScore}
+    <section
+      className="w-full self-start font-mono text-sm tabular-nums"
+      aria-labelledby="mail-bag-heading"
+    >
+      <header className="mb-3 flex min-h-10 items-center justify-between gap-2 border-b border-[#abc5af] pb-2">
+        <h2
+          id="mail-bag-heading"
+          className="whitespace-nowrap font-serif text-lg font-semibold leading-none text-plum"
+        >
+          Mail Bag
+        </h2>
+        <p className="shrink-0 whitespace-nowrap rounded border border-[#c4d5c3] bg-white/75 px-2.5 py-1 font-mono text-xs text-plum">
+          Score{" "}
+          <strong className="ml-1 text-sm tabular-nums">{totalScore}</strong>
+        </p>
+      </header>
+
+      {validWords.length ? (
+        <ul className="flex max-h-72 flex-col gap-1.5 overflow-y-auto pr-1">
+          {validWords.map(({ word, score }) => (
+            <li
+              key={word}
+              className="flex min-h-9 items-center justify-between gap-3 rounded border border-[#d3dfd1] bg-white/65 px-3 py-1.5"
+            >
+              <span className="min-w-0 break-all font-semibold uppercase tracking-wider text-plum">
+                {word}
+              </span>
+              <span className="shrink-0 font-semibold text-[#506c55]">
+                {score} {score === 1 ? "pt" : "pts"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="rounded border border-dashed border-[#b9cdb9] bg-white/40 px-3 py-3 text-center">
+          <p className="text-xs leading-relaxed text-[#647b68]">
+            Words you find will appear here.
+          </p>
         </div>
-      </div>
-      <div className="w-full flex flex-col gap-1.5 max-h-96 overflow-y-auto pr-1">
-        {validWords.map(({ word, score }, idx) => (
-          <div
-            key={idx}
-            className="game-grid-frame flex flex-row justify-between items-center bg-white/60 px-3 py-1"
-          >
-            <span className="text-plum">{word}</span>
-            <span className="font-semibold text-plum">{score}</span>
-          </div>
-        ))}
-      </div>
-    </div>
+      )}
+    </section>
   );
 };
 

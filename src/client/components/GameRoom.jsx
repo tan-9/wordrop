@@ -131,10 +131,10 @@ const GameRoom = ({ onOpenLedger }) => {
               className="min-w-0 break-words font-serif text-3xl italic text-plum sm:text-4xl"
             >
               {inRoom
-                ? `Route ${addressedRoom}`
+                ? `route ${addressedRoom}`
                 : inviteRoomId
-                  ? "You’re invited!"
-                  : "Post's Open!"}
+                  ? "you’re invited!"
+                  : "whimsy mail club"}
             </h1>
             <span
               aria-hidden="true"
@@ -145,7 +145,8 @@ const GameRoom = ({ onOpenLedger }) => {
           {!inRoom ? (
             <>
               <p className="mt-1 text-sm">
-                Set up a solo delivery, or invite friends to join your route.
+                every word is mail for your parcel. seal it well before the post
+                goes out!
               </p>
               <form
                 className="mt-5"
@@ -161,14 +162,14 @@ const GameRoom = ({ onOpenLedger }) => {
                   className="block font-serif text-lg"
                   htmlFor="player-name"
                 >
-                  Start here
+                  start here
                 </label>
                 <div className="mt-1 flex items-center gap-2 sm:gap-3">
                   <input
                     id="player-name"
                     className="postcard-field flex-1"
                     autoComplete="nickname"
-                    placeholder="What should we call you, postmaster?"
+                    placeholder="what should we call you, postmaster?"
                     required
                     value={playerName}
                     onChange={(event) => setPlayerName(event.target.value)}
@@ -178,14 +179,14 @@ const GameRoom = ({ onOpenLedger }) => {
                     className="postcard-action shrink-0 whitespace-nowrap"
                     disabled={busy || !playerName.trim()}
                   >
-                    <span aria-hidden="true">✉</span>
+                    <span aria-hidden="true">💌</span>
                     {inviteRoomId
                       ? isJoiningRoom
-                        ? "Joining…"
-                        : "Join"
+                        ? "joining…"
+                        : "join"
                       : isCreatingRoom
-                        ? "Creating…"
-                        : "Begin"}
+                        ? "creating…"
+                        : "start"}
                   </button>
                 </div>
               </form>
@@ -203,13 +204,13 @@ const GameRoom = ({ onOpenLedger }) => {
                     className="block font-serif text-lg"
                     htmlFor="room-code"
                   >
-                    Got a route code?
+                    got a route code?
                   </label>
                   <div className="mt-1 flex flex-wrap items-end gap-3">
                     <input
                       id="room-code"
                       className="postcard-field flex-[1_1_10rem]"
-                      placeholder="Route code"
+                      placeholder="route code"
                       inputMode="numeric"
                       required
                       value={manualRoomCode}
@@ -222,8 +223,8 @@ const GameRoom = ({ onOpenLedger }) => {
                       className="postcard-action"
                       disabled={busy || !playerName.trim() || !roomToJoin}
                     >
-                      <span aria-hidden="true">✉</span>
-                      Join
+                      <span aria-hidden="true">💌</span>
+                      join
                     </button>
                   </div>
                 </form>
@@ -232,7 +233,7 @@ const GameRoom = ({ onOpenLedger }) => {
           ) : (
             <>
               <h2 className="mb-1 mt-5 font-serif text-xl font-semibold">
-                Today's crew{" "}
+                today's crew{" "}
                 <span className="font-mono text-xs font-normal">
                   · {players.length}
                 </span>
@@ -251,7 +252,7 @@ const GameRoom = ({ onOpenLedger }) => {
                 </ul>
               ) : (
                 <p className="py-2 text-sm" role="status">
-                  Waiting for players…
+                  waiting for players…
                 </p>
               )}
               <footer className="mt-5 flex flex-wrap items-center justify-between gap-3">
@@ -260,7 +261,7 @@ const GameRoom = ({ onOpenLedger }) => {
                   onClick={copyToclipboard}
                   className="min-h-11 font-mono text-sm text-plum underline underline-offset-4"
                 >
-                  Invite to the route
+                  invite to route
                 </button>
                 <button
                   type="button"
@@ -271,12 +272,12 @@ const GameRoom = ({ onOpenLedger }) => {
                   }}
                   disabled={!hasJoinedRoom || isStartingGame}
                 >
-                  <span aria-hidden="true">✉</span>
+                  <span aria-hidden="true">💌</span>
                   {!hasJoinedRoom
-                    ? "Connecting…"
+                    ? "connecting…"
                     : isStartingGame
-                      ? "Starting…"
-                      : "Dispatch"}
+                      ? "starting…"
+                      : "begin"}
                 </button>
               </footer>
             </>

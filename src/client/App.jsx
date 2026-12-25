@@ -59,11 +59,12 @@ const App = () => {
 
         {isTimerActive && (
           <div className="flex flex-col justify-center items-center w-full">
-            <div className="game-grid-frame bg-postcard-paper mb-3 px-6 py-3 w-48 flex flex-col items-center justify-center">
+            <div className="relative mt-3 w-full max-w-sm px-1">
               <Timer />
+              <ScoreAward />
             </div>
-            <div className="game-grid-frame flex flex-col items-center justify-center w-full max-w-5xl bg-postcard-paper shadow-xl shadow-blush-300/20 border border-blush-100 p-2 mt-8 md:p-4">
-              <div className="flex flex-col md:flex-row justify-between w-full gap-4">
+            <div className="game-grid-frame flex flex-col items-center justify-center w-full max-w-5xl bg-postcard-paper shadow-xl shadow-blush-300/20 border border-blush-100 p-2 mt-3 md:p-4">
+              <div className="flex flex-col md:flex-row md:items-start justify-between w-full gap-4">
                 <div className="flex flex-col items-center md:items-start w-full min-w-0 md:flex-1">
                   <div className="h-12 text-2xl text-center tracking-widest self-center justify-center overflow-hidden mb-2">
                     <Display />
@@ -75,9 +76,6 @@ const App = () => {
                   </div>
                 </div>
                 <div className="game-grid-frame flex flex-col items-start w-full md:w-64 lg-w-72 bg-[#d2f2dd] text-[#382331] md:p-4 p-4 flex-shrink-0">
-                  <h2 className="mb-4 font-serif text-xl font-semibold">
-                    Mail Bag:
-                  </h2>
                   <DisplayFormedWords />
                 </div>
               </div>
@@ -88,6 +86,30 @@ const App = () => {
         {isGameplayed && !isTimerActive && <DisplayScore />}
       </div>
     </div>
+  );
+};
+
+const ScoreAward = () => {
+  const { scoreAward } = useGame();
+  const [visibleAward, setVisibleAward] = useState(null);
+
+  useEffect(() => {
+    if (!scoreAward) return;
+    setVisibleAward(scoreAward);
+    const timeout = setTimeout(() => setVisibleAward(null), 1100);
+    return () => clearTimeout(timeout);
+  }, [scoreAward]);
+
+  if (!visibleAward) return null;
+
+  return (
+    <span
+      key={visibleAward.id}
+      className="score-award absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-md border border-[#b48c9a] bg-postcard-paper px-2.5 py-1 font-mono text-sm font-bold text-plum shadow-md"
+      aria-live="polite"
+    >
+      +{visibleAward.amount} pts
+    </span>
   );
 };
 

@@ -1,5 +1,6 @@
 import { useGame } from "../context/GameContext.jsx";
 import { useGameResult } from "../hooks/useGameResult";
+import { toast } from "react-toastify";
 import "./postcard.css";
 
 const postmarkDate = new Intl.DateTimeFormat(undefined, {
@@ -38,7 +39,7 @@ function renderWordList(words, label) {
   );
 }
 
-function RoundResults() {
+function RoundResults({ onPlayAgain }) {
   const {
     totalScore,
     validWords,
@@ -70,6 +71,29 @@ function RoundResults() {
     (a, b) => data.scores[b] - data.scores[a],
   );
   const endedAt = new Date(performance.timeOrigin + roundEndsAt);
+
+  const shareParcel = async () => {
+    const link = `${window.location.origin}${import.meta.env.BASE_URL}`;
+    const message = `📮 Parcel sent! I packed ${words.length} words worth ${score} points into my WordVault post.\nThink you can send a heavier one? ${link}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "My WordVault parcel", text: message });
+      } catch (shareError) {
+        if (shareError.name !== "AbortError") {
+          toast.error("Couldn't share your parcel. Please try again.");
+        }
+      }
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(message);
+      toast.success("Parcel message copied. Ready to share!");
+    } catch {
+      toast.error("Couldn't copy your parcel message. Please try again.");
+    }
+  };
 
   return (
     <>
@@ -167,6 +191,22 @@ function RoundResults() {
           </ol>
         </section>
       )}
+      <footer
+        className={`mt-5 flex flex-wrap gap-3 ${players.length === 1 ? "justify-between" : "justify-end"}`}
+      >
+        {players.length === 1 && (
+          <button
+            type="button"
+            onClick={shareParcel}
+            className="postcard-action"
+          >
+            📮 Share Parcel
+          </button>
+        )}
+        <button type="button" onClick={onPlayAgain} className="postcard-action">
+          💌 Play Again
+        </button>
+      </footer>
     </>
   );
 }
@@ -183,12 +223,7 @@ const DisplayScore = () => {
   return (
     <article className="postcard w-full" aria-label="Round results">
       <div className="px-4 pb-5 pt-4 sm:px-7 sm:pb-6">
-        <RoundResults />
-        <footer className="mt-5 flex justify-end">
-          <button type="button" onClick={playAgain} className="postcard-action">
-            <span aria-hidden="true">✉</span> Play Again
-          </button>
-        </footer>
+        <RoundResults onPlayAgain={playAgain} />
       </div>
     </article>
   );

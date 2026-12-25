@@ -32,8 +32,11 @@ export const GameProvider = ({ children }) => {
   const [selectedLetters, setSelectedLetters] = useState([]);
   const [foundWords, setFoundWords] = useState([]);
   const [validWords, setValidWords] = useState([]);
+  const [scoreAward, setScoreAward] = useState(null);
   const [grid, setGrid] = useState([]);
   const roundVersion = useRef(0);
+  const awardedWords = useRef(new Set());
+  const scoreAwardId = useRef(0);
   const { mutateAsync: validate } = useValidateWord();
   const { prepareAudio, playVerdict } = useWordFeedback();
 
@@ -62,11 +65,11 @@ export const GameProvider = ({ children }) => {
     }
     if (!roundIsCurrent()) return;
     if (result.is_Valid) {
-      setValidWords((prev) =>
-        prev.some((item) => item.word === word)
-          ? prev
-          : [...prev, { word, score: result.score }],
-      );
+      if (!awardedWords.current.has(word)) {
+        awardedWords.current.add(word);
+        setValidWords((prev) => [...prev, { word, score: result.score }]);
+        setScoreAward({ amount: result.score, id: ++scoreAwardId.current });
+      }
     }
     playVerdict(result.is_Valid);
   };
@@ -78,6 +81,8 @@ export const GameProvider = ({ children }) => {
     setSelectedLetters([]);
     setFoundWords([]);
     setValidWords([]);
+    awardedWords.current.clear();
+    setScoreAward(null);
   };
 
   useEffect(() => {
@@ -154,6 +159,7 @@ export const GameProvider = ({ children }) => {
         foundWords,
         setFoundWords,
         totalScore,
+        scoreAward,
         validWords,
         setValidWords,
         grid,
