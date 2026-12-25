@@ -98,9 +98,9 @@ function RoundResults() {
         </p>
       </div>
       <h3 className="font-serif text-xl font-semibold">
-        Your words{" "}
+        Your parcel{" "}
         <span className="font-mono text-xs font-normal">
-          · {words.length} found
+          · {words.length} items
         </span>
       </h3>
       {renderWordList(words, "Your words and points")}

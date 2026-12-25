@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Grid from "./components/Grid.jsx";
@@ -7,11 +7,13 @@ import DisplayFormedWords from "./components/DisplayFormedWords.jsx";
 import Timer from "./components/Timer.jsx";
 import DisplayScore from "./components/DisplayScore.jsx";
 import GameRoom from "./components/GameRoom.jsx";
+import PostmastersLedger from "./components/PostmastersLedger.jsx";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useGame } from "./context/GameContext.jsx";
 
 const App = () => {
   const { socket, isTimerActive, isGameplayed } = useGame();
+  const [showLedger, setShowLedger] = useState(false);
 
   useEffect(() => {
     const onRoomError = ({ message }) => {
@@ -48,7 +50,12 @@ const App = () => {
       <div
         className={`my-auto flex w-full flex-col items-center py-4 ${isTimerActive ? "max-w-3xl px-2" : "max-w-xl px-4"}`}
       >
-        {!isGameplayed && <GameRoom />}
+        {!isGameplayed &&
+          (showLedger ? (
+            <PostmastersLedger onBack={() => setShowLedger(false)} />
+          ) : (
+            <GameRoom onOpenLedger={() => setShowLedger(true)} />
+          ))}
 
         {isTimerActive && (
           <div className="flex flex-col justify-center items-center w-full">
@@ -69,7 +76,7 @@ const App = () => {
                 </div>
                 <div className="game-grid-frame flex flex-col items-start w-full md:w-64 lg-w-72 bg-[#d2f2dd] text-[#382331] md:p-4 p-4 flex-shrink-0">
                   <h2 className="mb-4 font-serif text-xl font-semibold">
-                    Words Formed:
+                    Mail Bag:
                   </h2>
                   <DisplayFormedWords />
                 </div>
