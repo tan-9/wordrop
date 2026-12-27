@@ -21,7 +21,7 @@ app.register_blueprint(words_bp)
 
 @app.route('/')
 def index():
-    return "WordVault backend is running!"
+    return "Wordrop backend is running!"
 
 
 if __name__ == '__main__':

@@ -87,7 +87,7 @@ def solve_pending_rounds(limit):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Solve saved WordVault baseline rounds.")
+    parser = argparse.ArgumentParser(description="Solve saved Wordrop baseline rounds.")
     parser.add_argument("--limit", type=int, default=100)
     args = parser.parse_args()
     if args.limit < 1:

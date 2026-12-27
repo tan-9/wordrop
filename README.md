@@ -1,8 +1,8 @@
-# 💌 WordVault
+# 💌 Wordrop
 
-WordVault is a postcard-themed word hunt for one player or a roomful of friends. Everyone gets the same 6×6 board and 60 seconds to find words. When time runs out, compare scores and see which words your friends spotted.
+Wordrop is a postcard-themed word hunt for one player or a roomful of friends. Everyone gets the same 6×6 board and 60 seconds to find words. When time runs out, compare scores and see which words your friends spotted.
 
-**[Play WordVault in your browser →](https://tan-9.github.io/wordvault/)**
+**[Play Wordrop in your browser →](https://tan-9.github.io/wordrop/)**
 
 ## How to play
 

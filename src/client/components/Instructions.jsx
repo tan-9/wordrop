@@ -32,7 +32,7 @@ const Instructions = () => {
               id="instructions-heading"
               className="font-serif text-2xl font-semibold text-plum"
             >
-              Inside the parcel
+              How to play?
             </h2>
             <p className="mt-3 text-sm leading-relaxed sm:text-base">
               Fill your parcel with words. The post leaves when the clock stops,

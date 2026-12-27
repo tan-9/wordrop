@@ -74,11 +74,11 @@ function RoundResults({ onPlayAgain }) {
 
   const shareParcel = async () => {
     const link = `${window.location.origin}${import.meta.env.BASE_URL}`;
-    const message = `📮 Parcel sent! I packed ${words.length} words worth ${score} points into my WordVault post.\nThink you can send a heavier one? ${link}`;
+    const message = `📮 Parcel sent! I packed ${words.length} words worth ${score} points into my Wordrop post.\nThink you can send a heavier one? ${link}`;
 
     if (navigator.share) {
       try {
-        await navigator.share({ title: "My WordVault parcel", text: message });
+        await navigator.share({ title: "My Wordrop parcel", text: message });
       } catch (shareError) {
         if (shareError.name !== "AbortError") {
           toast.error("Couldn't share your parcel. Please try again.");
@@ -99,7 +99,7 @@ function RoundResults({ onPlayAgain }) {
     <>
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#dcccbf] pb-2 font-mono text-xs text-[#735066]">
         <span className="font-semibold uppercase tracking-widest">
-          WordVault Post Office
+          Tan's Post Office
         </span>
         <time dateTime={endedAt.toISOString()}>
           {postmarkDate.format(endedAt)}
@@ -198,12 +198,16 @@ function RoundResults({ onPlayAgain }) {
           <button
             type="button"
             onClick={shareParcel}
-            className="postcard-action"
+            className="postcard-action postcard-action--compact"
           >
             📮 Share Parcel
           </button>
         )}
-        <button type="button" onClick={onPlayAgain} className="postcard-action">
+        <button
+          type="button"
+          onClick={onPlayAgain}
+          className="postcard-action postcard-action--compact"
+        >
           💌 Play Again
         </button>
       </footer>

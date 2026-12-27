@@ -2,7 +2,7 @@
   "name": "fend",
   "private": true,
   "version": "0.0.0",
-  "homepage": "https://tan-9.github.io/wordvault",
+  "homepage": "https://tan-9.github.io/wordrop",
   "type": "module",
   "scripts": {
     "dev": "vite",

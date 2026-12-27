@@ -30,7 +30,7 @@ const GameRoom = ({ onOpenLedger }) => {
 
   const inviteRoomId = searchParams.get("roomId")?.trim();
   const roomToJoin = inviteRoomId || manualRoomCode.trim();
-  const roomLink = `${window.location.origin}/wordvault/#/room?roomId=${roomId}`;
+  const roomLink = `${window.location.origin}${import.meta.env.BASE_URL}#/room?roomId=${roomId}`;
 
   const copyToclipboard = async () => {
     try {
@@ -115,7 +115,7 @@ const GameRoom = ({ onOpenLedger }) => {
             <div className="flex min-w-0 items-center gap-2">
               <Instructions />
               <span className="truncate font-semibold uppercase tracking-widest">
-                WordVault Post Office
+                Wordrop Post Office
               </span>
             </div>
             <span className="shrink-0 text-right">
@@ -134,7 +134,7 @@ const GameRoom = ({ onOpenLedger }) => {
                 ? `route ${addressedRoom}`
                 : inviteRoomId
                   ? "you’re invited!"
-                  : "whimsy mail club"}
+                  : "wordrop"}
             </h1>
             <span
               aria-hidden="true"
@@ -146,7 +146,7 @@ const GameRoom = ({ onOpenLedger }) => {
             <>
               <p className="mt-1 text-sm">
                 every word is mail for your parcel. seal it well before the post
-                goes out!
+                drops!
               </p>
               <form
                 className="mt-5"
