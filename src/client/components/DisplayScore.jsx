@@ -74,7 +74,7 @@ function RoundResults({ onPlayAgain }) {
 
   const shareParcel = async () => {
     const link = `${window.location.origin}${import.meta.env.BASE_URL}`;
-    const message = `📮 Parcel sent! I packed ${words.length} words worth ${score} points into my Wordrop post.\nThink you can send a heavier one? ${link}`;
+    const message = `📮 Wordropped! sent ${words.length} words worth ${score} points in my post.\nThink you can send a heavier one? ${link}`;
 
     if (navigator.share) {
       try {
