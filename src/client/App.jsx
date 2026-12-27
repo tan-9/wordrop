@@ -59,9 +59,8 @@ const App = () => {
 
         {isTimerActive && (
           <div className="flex flex-col justify-center items-center w-full">
-            <div className="relative mt-3 w-full max-w-sm px-1">
+            <div className="mt-3 w-full max-w-sm px-1">
               <Timer />
-              <ScoreAward />
             </div>
             <div className="game-grid-frame flex flex-col items-center justify-center w-full max-w-5xl bg-postcard-paper shadow-xl shadow-blush-300/20 border border-blush-100 p-2 mt-3 md:p-4">
               <div className="flex flex-col md:flex-row md:items-start justify-between w-full gap-4">
@@ -86,30 +85,6 @@ const App = () => {
         {isGameplayed && !isTimerActive && <DisplayScore />}
       </div>
     </div>
-  );
-};
-
-const ScoreAward = () => {
-  const { scoreAward } = useGame();
-  const [visibleAward, setVisibleAward] = useState(null);
-
-  useEffect(() => {
-    if (!scoreAward) return;
-    setVisibleAward(scoreAward);
-    const timeout = setTimeout(() => setVisibleAward(null), 1100);
-    return () => clearTimeout(timeout);
-  }, [scoreAward]);
-
-  if (!visibleAward) return null;
-
-  return (
-    <span
-      key={visibleAward.id}
-      className="score-award absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-md border border-[#b48c9a] bg-postcard-paper px-2.5 py-1 font-mono text-sm font-bold text-plum shadow-md"
-      aria-live="polite"
-    >
-      +{visibleAward.amount} pts
-    </span>
   );
 };
 
