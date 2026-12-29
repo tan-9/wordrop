@@ -2,8 +2,24 @@ import random
 import string
 from flask import Blueprint, request, jsonify
 from state import rooms, emit_full_player_list, issue_player_token, request_member
+import uuid
 
 rooms_bp = Blueprint('rooms', __name__)
+
+
+def validate_player(player_name, player_id):
+    if not isinstance(player_name, str) or not player_name.strip():
+        return None, None, (jsonify({"error": "A player name is required"}), 400)
+
+    if not isinstance(player_id, str):
+        return None, None, (jsonify({"error": "A valid player ID is required"}), 400)
+
+    try:
+        player_id = str(uuid.UUID(player_id))
+    except (ValueError, AttributeError, TypeError):
+        return None, None, (jsonify({"error": "A valid player ID is required"}), 400)
+
+    return player_name.strip(), player_id, None
 
 
 @rooms_bp.after_request
@@ -14,10 +30,10 @@ def prevent_room_caching(response):
 
 @rooms_bp.route('/create-room', methods=['POST'])
 def create_room():
-    data = request.json
-    player = data.get("player")
-    if not isinstance(player, str) or not player.strip():
-        return jsonify({"error": "A player name is required"}), 400
+    data = request.get_json(silent=True) or {}
+    player, player_id, error = validate_player(data.get("player"), data.get("playerId"))
+    if error:
+        return error
 
     def generate_room_id():
         return ''.join(random.choices(string.digits, k=5))
@@ -30,6 +46,7 @@ def create_room():
     rooms[roomId] = {
         "players": [player],
         "members": {},
+        "member_player_ids": {},
         "round_members": set(),
         "words": {player: []},
         "scores": {player: 0},
@@ -38,16 +55,17 @@ def create_room():
     }
 
     token = issue_player_token(rooms[roomId], player)
+    rooms[roomId]["member_player_ids"][token] = player_id
     return jsonify({'roomId': roomId, 'playerToken': token}), 201
 
 
 @rooms_bp.route('/join-game-room', methods=['POST'])
 def joinroom():
-    data = request.json
+    data = request.get_json(silent=True) or {}
     roomId = data.get("roomId")
-    player = data.get("player")
-    if not isinstance(player, str) or not player.strip():
-        return jsonify({"error": "A player name is required"}), 400
+    player, player_id, error = validate_player(data.get("player"), data.get("playerId"))
+    if error:
+        return error
 
     if roomId not in rooms:
         return jsonify({"error": "room not found"}), 404
@@ -58,9 +76,14 @@ def joinroom():
     if player in rooms[roomId]["players"]:
         return jsonify({"error": "Player already in room"}), 400
 
+    member_player_ids = rooms[roomId].setdefault("member_player_ids", {})
+    if player_id in member_player_ids.values():
+        return jsonify({"error": "This browser is already in the room"}), 400
+
     rooms[roomId]["players"].append(player)
 
     token = issue_player_token(rooms[roomId], player)
+    member_player_ids[token] = player_id
     emit_full_player_list(roomId)
     return jsonify({"message": f"{player} joined room {roomId}", "playerToken": token}), 200
 

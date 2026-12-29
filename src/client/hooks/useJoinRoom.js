@@ -3,6 +3,7 @@ import { joinRoom } from "../../api/services/wordvaultService";
 
 export const useJoinRoom = () => {
   return useMutation({
-    mutationFn: ({ roomId, player }) => joinRoom(roomId, player),
+    mutationFn: ({ roomId, player, playerId }) =>
+      joinRoom(roomId, player, playerId),
   });
 };

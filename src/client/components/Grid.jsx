@@ -61,7 +61,9 @@ const Grid = () => {
   };
 
   const tileClick = () => {
-    const audio = new Audio(`${import.meta.env.BASE_URL}assets/tiles_click.wav`);
+    const audio = new Audio(
+      `${import.meta.env.BASE_URL}assets/tiles_click.wav`,
+    );
     audio.volume = 0.4;
     audio.play();
   };

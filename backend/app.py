@@ -7,6 +7,7 @@ from flask_socketio import SocketIO
 from config import Config
 from routes.rooms import rooms_bp
 from routes.words import words_bp
+from routes.ledger import ledger_bp
 from sockets.gameEvents import register_socket_events
 
 app = Flask(__name__)
@@ -17,6 +18,7 @@ register_socket_events(socketio)
 
 app.register_blueprint(rooms_bp)
 app.register_blueprint(words_bp)
+app.register_blueprint(ledger_bp)
 
 
 @app.route('/')

@@ -145,7 +145,13 @@ def register_socket_events(socketio):
         room["deadline"] = started + duration_seconds
         if capture_enabled:
             room["_round_capture"] = capture_round(
-                grid, drawn_words, GENERATOR_VERSION, started, duration_seconds, room["members"]
+                grid,
+                drawn_words,
+                GENERATOR_VERSION,
+                started,
+                duration_seconds,
+                room["members"],
+                room["member_player_ids"],
             )
         socketio.start_background_task(finish_round, roomId, room, room["deadline"])
         socketio.emit('game_started', {'grid': grid, 'durationSeconds': duration_seconds}, room=roomId)

@@ -14,6 +14,7 @@ const GameRoom = ({ onOpenLedger }) => {
     roomId,
     setRoomId,
     playerName,
+    playerId,
     setPlayerName,
     setPlayerToken,
     playSound,
@@ -49,7 +50,7 @@ const GameRoom = ({ onOpenLedger }) => {
 
   const createRoom = async () => {
     try {
-      const data = await createRoomMutation(playerName);
+      const data = await createRoomMutation({ player: playerName, playerId });
       setRoomId(data.roomId);
       setPlayerToken(data.playerToken);
       setInRoom(true);
@@ -67,6 +68,7 @@ const GameRoom = ({ onOpenLedger }) => {
       const data = await joinRoomMutation({
         roomId: roomToJoin,
         player: playerName,
+        playerId,
       });
       setPlayerToken(data.playerToken);
       setInRoom(true);
@@ -104,13 +106,13 @@ const GameRoom = ({ onOpenLedger }) => {
 
   return (
     <div className="relative w-full">
-      {/* <button
+      <button
         type="button"
         onClick={onOpenLedger}
         className="absolute -top-6 right-1 font-mono text-xs font-semibold uppercase tracking-widest text-plum underline decoration-[#b48c9a] underline-offset-2"
       >
         <span aria-hidden="true">▤ </span>Your Ledger
-      </button> */}
+      </button>
       <article className="postcard w-full" aria-labelledby="room-heading">
         <div className="px-4 pb-5 pt-4 sm:px-7 sm:pb-6">
           <header className="flex items-baseline justify-between gap-3 border-b border-[#dcccbf] pb-2 font-mono text-xs text-[#735066]">

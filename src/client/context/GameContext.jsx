@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 import useAudio from "../hooks/useAudio";
 import { useValidateWord } from "../hooks/useValidateWord";
 import { useWordFeedback } from "../hooks/useWordFeedback";
+import { getBrowserPlayerID } from "../utils/playerId";
 
 const GameContext = createContext(null);
 
@@ -22,6 +23,7 @@ export const GameProvider = ({ children }) => {
   const [roomId, setRoomId] = useState("");
   const [playerName, setPlayerName] = useState("");
   const [playerToken, setPlayerToken] = useState("");
+  const [playerId] = useState(() => getBrowserPlayerID());
   const [roundEndsAt, setRoundEndsAt] = useState(0);
   const [isTimerActive, setisTimerActive] = useState(false);
   const [isGameplayed, setIsGameplayed] = useState(false);
@@ -148,6 +150,7 @@ export const GameProvider = ({ children }) => {
         setPlayerName,
         playerToken,
         setPlayerToken,
+        playerId,
         roundEndsAt,
         isTimerActive,
         setisTimerActive,
