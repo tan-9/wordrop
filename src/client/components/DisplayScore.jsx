@@ -74,7 +74,7 @@ function RoundResults({ onPlayAgain }) {
 
   const shareParcel = async () => {
     const link = `${window.location.origin}${import.meta.env.BASE_URL}`;
-    const message = `📮 Wordropped! sent ${words.length} words worth ${score} points in my post.\nThink you can send a heavier one? ${link}`;
+    const message = `📮 Wordropped!\n Words found: ${words.length}\n Total score: ${score}\nThink you can do better? ${link}`;
 
     if (navigator.share) {
       try {
@@ -124,7 +124,7 @@ function RoundResults({ onPlayAgain }) {
       <h3 className="font-serif text-xl font-semibold">
         Your parcel{" "}
         <span className="font-mono text-xs font-normal">
-          · {words.length} items
+          · {words.length} words
         </span>
       </h3>
       {renderWordList(words, "Your words and points")}

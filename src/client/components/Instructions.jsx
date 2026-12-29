@@ -53,8 +53,9 @@ const Instructions = () => {
                 1 + 3 = 14).
               </li>
               <li>
-                <strong>Beat the post.</strong> You have 1 minute. When it’s up,
-                your parcel is sent and the scores are compared.
+                <strong>Beat the post.</strong> Play for the duration chosen in
+                route settings. When time is up, your parcel is sent and the
+                scores are compared.
               </li>
             </ol>
           </section>

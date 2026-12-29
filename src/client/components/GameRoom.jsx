@@ -22,6 +22,8 @@ const GameRoom = ({ onOpenLedger }) => {
   const [players, setPlayers] = useState([]);
   const [inRoom, setInRoom] = useState(false);
   const [isStartingGame, setIsStartingGame] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [durationSeconds, setDurationSeconds] = useState(60);
   const [searchParams] = useSearchParams();
   const { mutateAsync: createRoomMutation, isPending: isCreatingRoom } =
     useCreateRoom();
@@ -80,7 +82,7 @@ const GameRoom = ({ onOpenLedger }) => {
   const startGame = () => {
     if (!socket.connected || !hasJoinedRoom) return;
     setIsStartingGame(true);
-    socket.emit("start_game", { roomId });
+    socket.emit("start_game", { roomId, durationSeconds });
   };
 
   useEffect(() => {
@@ -118,11 +120,22 @@ const GameRoom = ({ onOpenLedger }) => {
                 Wordrop Post Office
               </span>
             </div>
-            <span className="shrink-0 text-right">
-              {new Date().toLocaleDateString(undefined, {
-                dateStyle: "medium",
-              })}
-            </span>
+            {inRoom ? (
+              <button
+                type="button"
+                aria-haspopup="dialog"
+                onClick={() => setIsSettingsOpen(true)}
+                className="shrink-0 font-semibold uppercase tracking-widest underline decoration-[#b48c9a] underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#735066]"
+              >
+                Route settings
+              </button>
+            ) : (
+              <span className="shrink-0 text-right">
+                {new Date().toLocaleDateString(undefined, {
+                  dateStyle: "medium",
+                })}
+              </span>
+            )}
           </header>
 
           <div className="mt-5 flex items-center justify-between gap-3">
@@ -284,6 +297,64 @@ const GameRoom = ({ onOpenLedger }) => {
           )}
         </div>
       </article>
+      {isSettingsOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#382331]/55 p-4"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setIsSettingsOpen(false);
+          }}
+        >
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="route-settings-heading"
+            className="w-full max-w-md rounded-xl border border-[#dcccbf] bg-postcard-paper p-6 text-[#382331] shadow-2xl sm:p-8"
+          >
+            <h2
+              id="route-settings-heading"
+              className="font-serif text-2xl font-semibold text-plum"
+            >
+              Route settings
+            </h2>
+            <p className="mt-2 text-sm">Choose how long each game lasts.</p>
+            <div className="mt-5 flex items-center justify-between gap-4">
+              <label htmlFor="game-duration" className="font-serif text-lg">
+                Game duration
+              </label>
+              <select
+                id="game-duration"
+                className="postcard-field w-auto min-w-24"
+                value={durationSeconds}
+                onChange={(event) =>
+                  setDurationSeconds(Number(event.target.value))
+                }
+              >
+                {[60, 90, 120].map((seconds) => (
+                  <option key={seconds} value={seconds}>
+                    {seconds}s
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="mt-6 flex justify-end gap-3">
+              <button
+                type="button"
+                className="min-h-11 px-3 font-mono text-sm text-plum underline underline-offset-4"
+                onClick={() => setIsSettingsOpen(false)}
+              >
+                close
+              </button>
+              <button
+                type="button"
+                className="postcard-action"
+                onClick={() => setIsSettingsOpen(false)}
+              >
+                save
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
     </div>
   );
 };

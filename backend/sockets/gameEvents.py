@@ -14,6 +14,7 @@ from twl06 import check
 
 GRID_SIZE = 6
 ROUND_SECONDS = 60
+ALLOWED_ROUND_SECONDS = {60, 90, 120}
 GENERATOR_VERSION = "v1"
 
 _WORD_LIST_PATH = os.path.join(
@@ -110,8 +111,17 @@ def register_socket_events(socketio):
     @socketio.on('start_game')
     def on_start_game(data=None):
         roomId = data.get('roomId') if isinstance(data, dict) else None
+        duration_seconds = (
+            data.get('durationSeconds', ROUND_SECONDS)
+            if isinstance(data, dict)
+            else ROUND_SECONDS
+        )
         if not isinstance(roomId, str) or roomId not in rooms:
             emit('error', {'message': 'Room not found'})
+            return
+
+        if type(duration_seconds) is not int or duration_seconds not in ALLOWED_ROUND_SECONDS:
+            emit('error', {'message': 'Choose a valid game duration.'})
             return
 
         if bound_token(roomId, rooms[roomId]) is None:
@@ -132,13 +142,13 @@ def register_socket_events(socketio):
         room["scores"] = {player: 0 for player in room["players"]}
         room["in_progress"] = True
         started = monotonic()
-        room["deadline"] = started + ROUND_SECONDS
+        room["deadline"] = started + duration_seconds
         if capture_enabled:
             room["_round_capture"] = capture_round(
-                grid, drawn_words, GENERATOR_VERSION, started, ROUND_SECONDS, room["members"]
+                grid, drawn_words, GENERATOR_VERSION, started, duration_seconds, room["members"]
             )
         socketio.start_background_task(finish_round, roomId, room, room["deadline"])
-        socketio.emit('game_started', {'grid': grid, 'durationSeconds': ROUND_SECONDS}, room=roomId)
+        socketio.emit('game_started', {'grid': grid, 'durationSeconds': duration_seconds}, room=roomId)
 
     @socketio.on('join_room')
     def on_join(data=None):
