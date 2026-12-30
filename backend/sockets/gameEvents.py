@@ -78,6 +78,14 @@ def register_socket_events(socketio):
     def emit_full_player_list(roomId):
         socketio.emit('update_players', {'players': rooms[roomId]["players"]}, room=roomId)
 
+    def solve_round(round_id, board):
+        try:
+            solve_completed_round(round_id, board, run_solver)
+        except Exception:
+            logging.getLogger(__name__).exception(
+                "Could not save baseline solution for round %s", round_id
+            )
+
     set_emit_full_player_list(emit_full_player_list)
 
     def finish_round(roomId, room, deadline):
@@ -101,12 +109,6 @@ def register_socket_events(socketio):
             return
 
         print(f"Baseline round saved: {capture.round_id}", flush=True)
-        try:
-            solve_completed_round(capture.round_id, capture.board, run_solver)
-        except Exception:
-            logging.getLogger(__name__).exception(
-                "Could not save baseline solution for round %s", capture.round_id
-            )
 
     @socketio.on('start_game')
     def on_start_game(data=None):
@@ -154,6 +156,10 @@ def register_socket_events(socketio):
                 room["member_player_ids"],
             )
             room["baseline_round_id"] = room["_round_capture"].round_id
+            capture = room["_round_capture"]
+            socketio.start_background_task(
+                solve_round, capture.round_id, capture.board
+            )
         else:
             room["baseline_round_id"] = None
         socketio.start_background_task(finish_round, roomId, room, room["deadline"])
