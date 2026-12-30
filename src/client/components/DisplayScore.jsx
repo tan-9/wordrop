@@ -99,17 +99,17 @@ function RoundResults({ onPlayAgain }) {
     <>
       <header className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#dcccbf] pb-2 font-mono text-xs text-[#735066]">
         <span className="font-semibold uppercase tracking-widest">
-          Tan's Post Office
+          Route {roomId}
         </span>
         <time dateTime={endedAt.toISOString()}>
           {postmarkDate.format(endedAt)}
         </time>
       </header>
-      <div className="my-5 flex items-center justify-between gap-4">
+      <div className="my-3 flex items-center justify-between gap-4">
         <div className="min-w-0">
           <h2
             id="postcard-greeting"
-            className="break-words font-serif text-3xl italic text-plum sm:text-4xl"
+            className="break-words mb-2 font-serif text-3xl italic text-plum sm:text-4xl"
           >
             Dear {playerName},
           </h2>
@@ -124,7 +124,10 @@ function RoundResults({ onPlayAgain }) {
       <h3 className="font-serif text-xl font-semibold">
         Your parcel{" "}
         <span className="font-mono text-xs font-normal">
-          · {words.length} words
+          ·{" "}
+          {data.totalWords == null
+            ? `${words.length} found`
+            : `${words.length}/${data.totalWords} found`}
         </span>
       </h3>
       {renderWordList(words, "Your words and points")}

@@ -1,6 +1,7 @@
 import random
 import string
 from flask import Blueprint, request, jsonify
+from logic.gameStats import get_total_words
 from state import rooms, emit_full_player_list, issue_player_token, request_member
 import uuid
 
@@ -119,4 +120,10 @@ def get_game_results(roomId):
         return jsonify({"error": "Results are available after the round ends"}), 409
     if request.authorization.token not in room["round_members"]:
         return jsonify({"error": "Results are for players in this round"}), 403
-    return jsonify(players=list(room["scores"]), words=room["words"], scores=room["scores"])
+    return jsonify(
+        players=list(room["scores"]),
+        words=room["words"],
+        scores=room["scores"],
+        roundId=room.get("baseline_round_id"),
+        totalWords=get_total_words(room.get("baseline_round_id")),
+    )

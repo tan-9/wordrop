@@ -118,9 +118,6 @@ const GameRoom = ({ onOpenLedger }) => {
           <header className="flex items-baseline justify-between gap-3 border-b border-[#dcccbf] pb-2 font-mono text-xs text-[#735066]">
             <div className="flex min-w-0 items-center gap-2">
               <Instructions />
-              <span className="truncate font-semibold uppercase tracking-widest">
-                Wordrop Post Office
-              </span>
             </div>
             {inRoom ? (
               <button
@@ -140,7 +137,7 @@ const GameRoom = ({ onOpenLedger }) => {
             )}
           </header>
 
-          <div className="mt-5 flex items-center justify-between gap-3">
+          <div className="mt-3 flex items-center justify-between gap-3">
             <h1
               id="room-heading"
               className="min-w-0 break-words font-serif text-3xl italic text-plum sm:text-4xl"

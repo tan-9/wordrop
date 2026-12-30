@@ -19,6 +19,8 @@ CREATE TABLE IF NOT EXISTS player_ledger (
     player_name VARCHAR(100) NOT NULL,
     completed_at_utc DATETIME(3) NOT NULL,
     score INT UNSIGNED NOT NULL,
+    word_count INT UNSIGNED NOT NULL,
+    words JSON NOT NULL,
     best_word VARCHAR(36) NULL,
     best_word_points SMALLINT UNSIGNED NULL,
     left_early BOOLEAN NOT NULL,

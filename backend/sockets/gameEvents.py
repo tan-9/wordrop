@@ -153,6 +153,9 @@ def register_socket_events(socketio):
                 room["members"],
                 room["member_player_ids"],
             )
+            room["baseline_round_id"] = room["_round_capture"].round_id
+        else:
+            room["baseline_round_id"] = None
         socketio.start_background_task(finish_round, roomId, room, room["deadline"])
         socketio.emit('game_started', {'grid': grid, 'durationSeconds': duration_seconds}, room=roomId)
 

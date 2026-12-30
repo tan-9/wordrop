@@ -106,6 +106,8 @@ def save_round(capture, scores):
                 name,
                 completed_at_utc,
                 scores[name],
+                len(player.submissions),
+                json.dumps([word for word, _, _ in player.submissions]),
                 best_word,
                 best_word_points,
                 player.left_early,
@@ -139,8 +141,8 @@ def save_round(capture, scores):
                 cursor.executemany(
                     """INSERT INTO player_ledger
                        (player_id, round_id, player_name, completed_at_utc, score,
-                        best_word, best_word_points, left_early)
-                       VALUES (%s, %s, %s, %s, %s, %s, %s, %s)""",
+                        word_count, words, best_word, best_word_points, left_early)
+                       VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
                     ledger_rows,
                 )
         connection.commit()

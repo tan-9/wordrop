@@ -26,7 +26,7 @@ const PostmastersLedger = ({ onBack }) => {
       <div className="px-4 pb-5 pt-4 sm:px-7 sm:pb-6">
         <header className="flex items-baseline justify-between gap-3 border-b border-[#dcccbf] pb-2 font-mono text-xs text-[#735066]">
           <span className="font-semibold uppercase tracking-widest">
-            Tan's Post Office
+            your stats
           </span>
           <span className="shrink-0 text-right">PERSONAL RECORD</span>
         </header>

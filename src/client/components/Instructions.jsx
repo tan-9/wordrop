@@ -10,9 +10,9 @@ const Instructions = () => {
         aria-label="Game instructions"
         aria-haspopup="dialog"
         onClick={() => setIsOpen(true)}
-        className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[#735066] font-serif text-sm font-bold normal-case tracking-normal transition-colors hover:bg-[#735066] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#735066]"
+        className="truncate font-semibold uppercase tracking-widest underline"
       >
-        i
+        How to play
       </button>
 
       {isOpen && (
