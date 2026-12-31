@@ -2,10 +2,13 @@ import { useState, useEffect } from "react";
 import { useGame } from "../context/GameContext.jsx";
 
 const Timer = () => {
-  const { roundEndsAt, isTimerActive, setisTimerActive } = useGame();
-  const [timeLeft, setTimeLeft] = useState(() =>
-    Math.max(0, Math.ceil((roundEndsAt - performance.now()) / 1000)),
-  );
+  const {
+    roundEndsAt,
+    isTimerActive,
+    setisTimerActive,
+    timeLeft,
+    setTimeLeft,
+  } = useGame();
 
   useEffect(() => {
     if (!isTimerActive) return;

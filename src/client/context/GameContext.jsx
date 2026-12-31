@@ -25,6 +25,7 @@ export const GameProvider = ({ children }) => {
   const [playerToken, setPlayerToken] = useState("");
   const [playerId] = useState(() => getBrowserPlayerID());
   const [roundEndsAt, setRoundEndsAt] = useState(0);
+  const [timeLeft, setTimeLeft] = useState(0);
   const [isTimerActive, setisTimerActive] = useState(false);
   const [isGameplayed, setIsGameplayed] = useState(false);
   const [joinedMembership, setJoinedMembership] = useState(null);
@@ -152,6 +153,8 @@ export const GameProvider = ({ children }) => {
         setPlayerToken,
         playerId,
         roundEndsAt,
+        timeLeft,
+        setTimeLeft,
         isTimerActive,
         setisTimerActive,
         isGameplayed,

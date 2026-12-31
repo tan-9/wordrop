@@ -3,6 +3,80 @@
   border-radius: 7px;
 }
 
+.letter-grid--urgent {
+  position: relative;
+  border-radius: 12px;
+  isolation: isolate;
+}
+
+.letter-grid--urgent::before,
+.letter-grid--urgent::after {
+  position: absolute;
+  z-index: 0;
+  top: 6%;
+  bottom: 6%;
+  width: 16px;
+  border-radius: 50%;
+  background: rgba(255, 30, 56, 0.962);
+  filter: blur(10px);
+  content: "";
+  pointer-events: none;
+  animation: letter-grid-edge-glow 1.8s ease-in-out infinite;
+}
+
+.letter-grid--urgent::before {
+  left: -5px;
+}
+
+.letter-grid--urgent::after {
+  right: -5px;
+}
+
+.letter-grid__glow-edge {
+  position: absolute;
+  z-index: 0;
+  left: 6%;
+  right: 6%;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 30, 56, 0.962);
+  filter: blur(10px);
+  content: "";
+  pointer-events: none;
+  animation: letter-grid-edge-glow 1.8s ease-in-out infinite;
+}
+
+.letter-grid__glow-edge--top {
+  top: -5px;
+}
+
+.letter-grid__glow-edge--bottom {
+  bottom: -5px;
+}
+
+.letter-grid__surface {
+  z-index: 1;
+}
+
+@keyframes letter-grid-edge-glow {
+  0%,
+  100% {
+    opacity: 0.32;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-grid--urgent::before,
+  .letter-grid--urgent::after,
+  .letter-grid__glow-edge {
+    animation: none;
+    opacity: 0.55;
+  }
+}
+
 .postcard {
   overflow: hidden;
   border: 8px solid transparent;

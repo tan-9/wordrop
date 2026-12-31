@@ -181,7 +181,7 @@ const GameRoom = ({ onOpenLedger }) => {
                     id="player-name"
                     className="postcard-field flex-1"
                     autoComplete="nickname"
-                    placeholder="what should we call you, postmaster?"
+                    placeholder="what should we call you?"
                     required
                     value={playerName}
                     onChange={(event) => setPlayerName(event.target.value)}

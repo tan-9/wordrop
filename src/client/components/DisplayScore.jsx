@@ -124,10 +124,8 @@ function RoundResults({ onPlayAgain }) {
       <h3 className="font-serif text-xl font-semibold">
         Your parcel{" "}
         <span className="font-mono text-xs font-normal">
-          ·{" "}
-          {data.totalWords == null
-            ? `${words.length} found`
-            : `${words.length}/${data.totalWords} found`}
+          · {words.length} found
+          {data.totalWords == null ? "" : `· ${data.totalWords} total`}
         </span>
       </h3>
       {renderWordList(words, "Your words and points")}

@@ -7,7 +7,13 @@ const tileImages = import.meta.glob("../../assets/letter-tiles/*.webp", {
 });
 
 const Grid = () => {
-  const { grid, selectedLetters, setSelectedLetters, addWord } = useGame();
+  const {
+    grid,
+    selectedLetters,
+    setSelectedLetters,
+    addWord,
+    timeLeft,
+  } = useGame();
   const [isDragging, setIsDragging] = useState(false);
 
   //refs so handlers always see current values without stale closures
@@ -182,9 +188,23 @@ const Grid = () => {
   }, [isDragging]);
 
   return (
-    <div className="game-grid-frame">
+    <div
+      className={`game-grid-frame${timeLeft > 0 && timeLeft <= 10 ? " letter-grid--urgent" : ""}`}
+    >
+      {timeLeft > 0 && timeLeft <= 10 && (
+        <>
+          <span
+            className="letter-grid__glow-edge letter-grid__glow-edge--top"
+            aria-hidden="true"
+          />
+          <span
+            className="letter-grid__glow-edge letter-grid__glow-edge--bottom"
+            aria-hidden="true"
+          />
+        </>
+      )}
       <div
-        className="relative"
+        className="relative letter-grid__surface"
         style={{
           position: "relative",
           touchAction: "none",
